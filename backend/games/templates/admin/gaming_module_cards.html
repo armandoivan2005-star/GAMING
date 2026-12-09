@@ -1,4 +1,5 @@
 {% load i18n %}
+{% translate "Add" as add_label %}
 <section class="admin-module-group" aria-labelledby="admin-group-{{ app.app_label }}">
   <h2 id="admin-group-{{ app.app_label }}"{% if app.app_label == "games" %} class="visually-hidden"{% endif %}>{{ app.name }}</h2>
   <div class="admin-card-grid">
@@ -13,7 +14,10 @@
           {% elif model.object_name == "GameDemo" %}<p>Revisiones y publicación de demos Web.</p>{% endif %}
         {% endif %}
         {% if model.admin_url and model.add_url %}
-          <a class="admin-card-action" href="{{ model.add_url }}" aria-label="{% translate 'Add' %} {{ model.name|lower }}">{% translate 'Add' %}</a>
+          <a class="admin-card-action" href="{{ model.add_url }}" aria-label="{{ add_label }} {{ model.name|lower }}">
+            <span class="admin-card-action-icon" aria-hidden="true">+</span>
+            <span>{{ add_label }}</span>
+          </a>
         {% endif %}
       </article>
       {% if app.app_label == "games" and model.object_name == "Game" and model.admin_url and model.perms.change %}

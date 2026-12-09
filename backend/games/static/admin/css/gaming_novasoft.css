@@ -64,6 +64,10 @@ body.gaming-admin {
   --gaming-gap: 1rem;
   --gaming-gutter: clamp(.875rem, 2.5vw, 2.5rem);
   --gaming-tap: 44px;
+  --gaming-add-bg: #14263d;
+  --gaming-add-hover: #1d354d;
+  --gaming-add-fg: #f5f2e9;
+  --gaming-add-accent: #73e1b4;
   --gaming-transition: 150ms ease;
   --font-family-primary: Inter, "Segoe UI", system-ui, sans-serif;
   --primary: var(--gaming-raised);
@@ -308,7 +312,6 @@ body.gaming-admin {
 }
 .gaming-admin .admin-card h3 a:hover { color: var(--gaming-cyan); text-decoration: underline; }
 .gaming-admin .admin-card p { margin: .1rem 0 .4rem; color: var(--gaming-muted); font-size: .88rem; }
-.gaming-admin .admin-card-action { display: inline-flex; align-items: center; min-height: var(--gaming-tap); font-weight: 650; }
 .gaming-admin #content-related { background: none; }
 .gaming-admin #recent-actions-module {
   padding: .9rem;
@@ -411,6 +414,53 @@ body.gaming-admin {
 .gaming-admin .object-tools li { float: none; height: auto; margin: 0; }
 .gaming-admin .object-tools li + li { margin-left: 0; }
 .gaming-admin .object-tools a { text-transform: none; letter-spacing: 0; padding-block: .6rem; }
+.gaming-admin :is(.admin-card-action, .object-tools a.addlink, #nav-sidebar a.addlink) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  box-sizing: border-box;
+  min-height: var(--gaming-tap);
+  max-width: 100%;
+  padding: .4rem .75rem .4rem .55rem;
+  border: 1px solid var(--gaming-add-accent);
+  border-radius: var(--gaming-control-radius);
+  background: var(--gaming-add-bg);
+  color: var(--gaming-add-fg);
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: normal;
+  text-decoration: none;
+  transition: background-color var(--gaming-transition);
+}
+.gaming-admin :is(.admin-card-action, .object-tools a.addlink, #nav-sidebar a.addlink):is(:hover, :focus-visible) {
+  background: var(--gaming-add-hover);
+  color: var(--gaming-add-fg);
+}
+.gaming-admin :is(.object-tools, #nav-sidebar) a.addlink::before { content: "+" / ""; }
+.gaming-admin .admin-card-action-icon,
+.gaming-admin :is(.object-tools, #nav-sidebar) a.addlink::before {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 1.4rem;
+  block-size: 1.4rem;
+  border-radius: .375rem;
+  background: var(--gaming-add-accent);
+  color: var(--gaming-add-bg);
+  font-size: 1.1rem;
+  font-weight: 750;
+  line-height: 1;
+}
+.gaming-admin #nav-sidebar td:has(.addlink) { vertical-align: middle; }
+.gaming-admin #nav-sidebar a.addlink {
+  max-width: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  gap: .35rem;
+  padding-inline: .35rem .5rem;
+  font-size: .8rem;
+}
 .gaming-admin.delete-confirmation :is(input[type="submit"], form a.cancel-link) { margin-bottom: .5rem; }
 
 /* Lists keep Django's columns, actions and bounded horizontal scrolling. */

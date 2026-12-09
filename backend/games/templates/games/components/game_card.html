@@ -1,23 +1,17 @@
 {% with game=entry.game %}
   <article class="catalog-card catalog-theme-{{ entry.theme }}" id="juego-{{ game.slug }}" aria-labelledby="titulo-{{ game.slug }}">
-    <a class="selector-card catalog-poster" href="{% url 'games:detail' game.slug %}" aria-labelledby="explorar-{{ game.slug }} titulo-{{ game.slug }}">
-      {% if entry.has_cover %}
-        {% include "games/components/cover_image.html" with sizes="(max-width: 720px) calc(100vw - 2rem), (max-width: 1050px) 45vw, 28vw" %}
-      {% endif %}
-      <span class="selector-shade" aria-hidden="true"></span>
-      <div class="selector-meta">
-        {% if game.genre %}<small>{{ game.genre }}</small>{% endif %}
+    <a class="catalog-card-link" href="{% url 'games:detail' game.slug %}" aria-labelledby="explorar-{{ game.slug }} titulo-{{ game.slug }}">
+      <div class="catalog-poster">
+        {% if entry.has_cover %}
+          {% include "games/components/cover_image.html" with sizes="(max-width: 720px) calc(100vw - 2rem), (max-width: 1050px) 45vw, 28vw" %}
+        {% endif %}
+      </div>
+      <div class="catalog-caption">
+        {% if game.genre %}<p class="catalog-genre">{{ game.genre }}</p>{% endif %}
         <h2 id="titulo-{{ game.slug }}">{{ game.headline }}</h2>
-        {% if game.subtitle %}<em>{{ game.subtitle }}</em>{% endif %}
-        <span id="explorar-{{ game.slug }}">Explorar juego</span>
+        {% if game.subtitle %}<p class="catalog-subtitle">{{ game.subtitle }}</p>{% endif %}
+        <span class="catalog-explore" id="explorar-{{ game.slug }}">Explorar juego</span>
       </div>
     </a>
-    <div class="catalog-summary">
-      {% if entry.in_development %}<p class="development-status">En desarrollo</p>{% endif %}
-      {% if game.short_description or game.description %}
-        <p>{{ game.short_description|default:game.description|truncatewords:32 }}</p>
-      {% endif %}
-      {% include "games/components/distribution_actions.html" %}
-    </div>
   </article>
 {% endwith %}

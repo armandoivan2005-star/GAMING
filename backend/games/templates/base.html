@@ -23,7 +23,7 @@
     {% else %}
       <meta name="robots" content="noindex, nofollow">
     {% endif %}
-    <meta name="theme-color" content="#080b18">
+    <meta name="theme-color" content="#151325">
     <title>{% block title %}{{ seo.title|default:"Zone-Game · NovaSoft Gaming" }}{% endblock %}</title>
     <link rel="icon" href="{% static 'portal/favicon.ico' %}">
     <link rel="stylesheet" href="{% static 'portal/styles.css' %}">
@@ -32,26 +32,14 @@
   </head>
   <body class="catalog-site" id="inicio">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <header class="site-header{% block header_class %}{% endblock %}">
+    <header class="site-header">
       <a class="brand" href="{% url 'games:catalog' %}" aria-label="Inicio de NovaSoft Gaming">
         <img class="brand-logo" src="{% static 'portal/assets/Gaming-NovaSoft-logo.svg' %}" width="1986" height="541" alt="NovaSoft Gaming">
-        <span class="brand-label">ZONE-GAME</span>
       </a>
-      <nav aria-label="Navegación principal">
-        <a href="{% url 'games:catalog' %}#catalogo">Catálogo</a>
-        {% block navigation %}{% endblock %}
-      </nav>
-      {% block header_actions %}{% endblock %}
+      {% block navigation %}{% endblock %}
     </header>
     <main id="contenido" tabindex="-1">
       {% block content %}{% endblock %}
     </main>
-    <footer>
-      <a class="brand footer-brand" href="{% url 'games:catalog' %}" aria-label="Inicio de NovaSoft Gaming">
-        <img class="brand-logo" src="{% static 'portal/assets/Gaming-NovaSoft-logo.svg' %}" width="1986" height="541" alt="NovaSoft Gaming">
-      </a>
-      <p>Zone-Game</p>
-      <div><a href="#inicio">Volver arriba</a></div>
-    </footer>
   </body>
 </html>

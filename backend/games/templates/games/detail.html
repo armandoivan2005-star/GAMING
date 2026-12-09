@@ -1,5 +1,9 @@
 {% extends "base.html" %}
-{% block navigation %}<a href="#distribucion">Dónde jugar</a>{% endblock %}
+{% block navigation %}
+  <nav aria-label="Navegación del juego">
+    <a href="#distribucion">Dónde jugar</a>
+  </nav>
+{% endblock %}
 {% block content %}
   {% with game=entry.game %}
     <section class="game-section detail-section catalog-theme-{{ entry.theme }} {% if entry.theme == 'blue' %}mishiro-section{% elif entry.theme == 'warm' %}julio-section{% endif %}" aria-labelledby="game-title">

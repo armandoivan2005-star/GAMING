@@ -34,7 +34,8 @@ class PublicCatalogTests(TestCase):
 
     def test_only_published_games_are_listed(self):
         response = self.client.get(reverse("games:catalog"))
-        self.assertContains(response, "Aventura de plataformas.")
+        self.assertNotContains(response, self.public.short_description)
+        self.assertNotContains(response, self.public.description)
         self.assertContains(response, "Aventura educativa")
         self.assertContains(response, "y los Pecesitos Matemáticos")
         self.assertContains(response, reverse("games:detail", args=[self.public.slug]))
@@ -85,15 +86,16 @@ class PublicCatalogTests(TestCase):
             game=self.public, platform=inactive, kind=ChannelType.DIRECT,
             status=ChannelStatus.AVAILABLE, external_url="https://downloads.example.org/inactive",
         )
-        for url in (reverse("games:catalog"), reverse("games:detail", args=[self.public.slug])):
-            with self.subTest(url=url):
-                response = self.client.get(url)
-                self.assertContains(response, f'href="{GOOGLE_PLAY}"')
-                self.assertContains(response, f'href="{windows_url}"')
-                self.assertContains(response, "Próximamente", count=2)
-                self.assertNotContains(response, "example.org/preview")
-                self.assertNotContains(response, "example.org/disabled")
-                self.assertNotContains(response, "Plataforma inactiva")
+        catalog = self.client.get(reverse("games:catalog"))
+        for hidden in (GOOGLE_PLAY, windows_url, "Opciones de distribución"):
+            self.assertNotContains(catalog, hidden)
+
+        detail = self.client.get(reverse("games:detail", args=[self.public.slug]))
+        self.assertContains(detail, f'href="{GOOGLE_PLAY}"')
+        self.assertContains(detail, f'href="{windows_url}"')
+        self.assertContains(detail, "Próximamente", count=2)
+        for hidden in ("example.org/preview", "example.org/disabled", "Plataforma inactiva"):
+            self.assertNotContains(detail, hidden)
 
     def test_old_or_invalid_channels_cannot_publish_apk_or_fake_play_links(self):
         records = (
@@ -108,7 +110,7 @@ class PublicCatalogTests(TestCase):
             with self.subTest(url=url), self.assertRaises(ValidationError):
                 channel.full_clean()
             channel.save()
-        response = self.client.get(reverse("games:catalog"))
+        response = self.client.get(reverse("games:detail", args=[self.public.slug]))
         self.assertNotContains(response, "downloads.example.org")
         self.assertNotContains(response, "store.example.org")
         self.assertNotContains(response, "Disponible")
