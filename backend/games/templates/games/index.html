@@ -1,10 +1,9 @@
 {% extends "base.html" %}
-{% block header_class %} site-header-with-admin{% endblock %}
-{% block header_actions %}
+{% block navigation %}
   {% if can_access_admin %}
-    <a class="header-admin-link" href="{% url 'admin:index' %}">Panel de administración</a>
-  {% else %}
-    <a class="header-admin-link" href="{% url 'admin:login' %}">Iniciar sesión</a>
+    <nav aria-label="Administración">
+      <a class="header-admin-link" href="{% url 'admin:index' %}">Panel de administración</a>
+    </nav>
   {% endif %}
 {% endblock %}
 {% block content %}

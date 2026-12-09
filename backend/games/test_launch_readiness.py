@@ -1,3 +1,4 @@
+from io import BytesIO
 from unittest.mock import patch
 from xml.etree import ElementTree
 
@@ -5,6 +6,7 @@ from django.contrib.auth import get_user_model
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
+from PIL import Image
 
 from .models import DistributionChannel, Game, Platform
 
@@ -39,23 +41,34 @@ class LaunchReadinessTests(TestCase):
         self.assertNotContains(mishiro, "Jugar demo")
         julio = self.client.get(reverse("games:detail", args=[self.julio.slug]))
         self.assertContains(julio, "En desarrollo")
+        self.assertNotContains(self.client.get(reverse("games:catalog")), "En desarrollo")
         self.assertNotContains(julio, "Descargar para Windows")
         self.assertNotContains(julio, "Jugar demo")
         self.assertNotContains(julio, "Demo web")
 
     def test_bundled_webp_is_responsive_and_follows_game_visibility(self):
-        cover = reverse("games:cover", args=[self.mishiro.slug])
-        self.assertContains(self.client.get(reverse("games:catalog")), cover + "?w=480")
-        response = self.client.get(cover, {"w": "960"})
-        self.assertEqual(response["Content-Type"], "image/webp")
-        data = b"".join(response.streaming_content)
-        self.assertEqual(data[8:12], b"WEBP")
-        self.assertLess(len(data), 350_000)
-        original = self.client.get(cover, {"w": "desconocido"})
-        self.assertEqual(original["Content-Type"], "image/png")
-        b"".join(original.streaming_content)
-        Game.objects.filter(pk=self.mishiro.pk).update(status="archived")
-        self.assertEqual(self.client.get(cover, {"w": "480"}).status_code, 404)
+        catalog = self.client.get(reverse("games:catalog"))
+        for game, mime, variants in (
+            (self.mishiro, "image/png", ((480, 525, 100_000), (960, 1050, 250_000))),
+            (self.julio, "image/jpeg", ((480, 600, 80_000), (960, 1200, 200_000))),
+        ):
+            cover = reverse("games:cover", args=[game.slug])
+            with self.subTest(game=game.slug):
+                self.assertContains(catalog, f'srcset="{cover}?w=480 480w, {cover}?w=960 960w"')
+                for width, height, max_bytes in variants:
+                    response = self.client.get(cover, {"w": width})
+                    self.assertEqual(response["Content-Type"], "image/webp")
+                    data = b"".join(response.streaming_content)
+                    self.assertLess(len(data), max_bytes)
+                    with Image.open(BytesIO(data)) as artwork:
+                        self.assertEqual(artwork.format, "WEBP")
+                        self.assertEqual(artwork.size, (width, height))
+                        artwork.load()
+                original = self.client.get(cover, {"w": "desconocido"})
+                self.assertEqual(original["Content-Type"], mime)
+                b"".join(original.streaming_content)
+                Game.objects.filter(pk=game.pk).update(status="archived")
+                self.assertEqual(self.client.get(cover, {"w": "480"}).status_code, 404)
 
     @override_settings(GAMING_PORTAL_ORIGIN=ORIGIN, GAMING_ENABLE_INDEXING=False)
     def test_local_or_candidate_site_keeps_search_indexing_disabled(self):

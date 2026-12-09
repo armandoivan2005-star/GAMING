@@ -197,7 +197,8 @@ class ManagedMediaTests(TestCase):
         self.assertEqual(previous.status, "archived")
         self.assertEqual(current.status, "published")
         self.assertEqual(self.client.get(self.url(previous)).status_code, 404)
-        self.assertContains(self.client.get(reverse("games:catalog")), self.url(current), count=1)
+        self.assertNotContains(self.client.get(reverse("games:catalog")), self.url(current))
+        self.assertContains(self.client.get(reverse("games:detail", args=[self.game.slug])), self.url(current), count=1)
         response = self.client.get(self.url(current))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response["Content-Type"], "application/octet-stream")
@@ -246,7 +247,7 @@ class ManagedMediaTests(TestCase):
         self.assertEqual(original.status, "published")
         self.assertEqual(candidate.status, "draft")
         self.assertEqual(self.client.get(self.url(candidate)).status_code, 404)
-        self.assertContains(self.client.get(reverse("games:catalog")), self.url(original))
+        self.assertContains(self.client.get(reverse("games:detail", args=[self.game.slug])), self.url(original))
 
     def test_direct_channel_opt_out_and_archived_game_block_installers(self):
         self.installer_post("qa1", pe_header_fixture())

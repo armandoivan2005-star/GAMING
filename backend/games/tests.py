@@ -146,16 +146,21 @@ class AdminTests(TestCase):
         cls.staff = User.objects.create_user(username="staff-test", password=cls.password, is_staff=True)
         cls.game = Game.objects.create(name="MISHIRO", slug="mishiro")
 
-    def test_catalog_header_offers_admin_login_without_staff_access(self):
+    def test_catalog_header_hides_admin_links_without_staff_access(self):
         login = reverse("admin:login")
+        panel = reverse("admin:index")
         catalog = reverse("games:catalog")
-        login_link = f'<a class="header-admin-link" href="{login}">Iniciar sesión</a>'
-        self.assertContains(self.client.get(catalog), login_link, html=True)
+        response = self.client.get(catalog)
+        self.assertContains(response, f'href="{catalog}" aria-label="Inicio de NovaSoft Gaming"')
+        self.assertNotContains(response, "<nav")
+        self.assertNotContains(response, f'href="{login}"')
+        self.assertNotContains(response, f'href="{panel}"')
         self.assertEqual(self.client.get(login).status_code, 200)
 
         self.client.force_login(self.visitor)
-        self.assertContains(self.client.get(catalog), login_link, html=True)
-        panel = reverse("admin:index")
+        response = self.client.get(catalog)
+        self.assertNotContains(response, f'href="{login}"')
+        self.assertNotContains(response, f'href="{panel}"')
         self.assertRedirects(self.client.get(panel), f"{login}?next={panel}")
 
     def test_catalog_header_links_to_panel_for_authenticated_staff(self):

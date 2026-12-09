@@ -268,17 +268,16 @@ class AdminMFATests(TestCase):
         self.assertEqual(response.status_code, 500)
         self.assertNotContains(response, seed, status_code=500)
 
-    def test_catalog_header_offers_login_until_mfa_is_verified(self):
+    def test_catalog_header_hides_admin_links_until_mfa_is_verified(self):
         _, codes = self.provision()
         browser = Client()
         password_response = self.password_login(browser)
         self.assertIn(self.challenge_url, password_response.url)
         catalog = reverse("games:catalog")
-        login_link = f'<a class="header-admin-link" href="{self.login_url}">Iniciar sesión</a>'
         panel_link = f'<a class="header-admin-link" href="{self.panel}">Panel de administración</a>'
 
         response = browser.get(catalog)
-        self.assertContains(response, login_link, count=1, html=True)
+        self.assertNotContains(response, f'href="{self.login_url}"')
         self.assertNotContains(response, panel_link, html=True)
         self.assertIn(self.challenge_url, browser.get(self.login_url).url)
         self.assert_gate(browser, self.games_url)
@@ -286,7 +285,7 @@ class AdminMFATests(TestCase):
         self.assertRedirects(browser.post(self.recovery_url, {"code": codes[0]}), self.panel)
         response = browser.get(catalog)
         self.assertContains(response, panel_link, count=1, html=True)
-        self.assertNotContains(response, login_link, html=True)
+        self.assertNotContains(response, f'href="{self.login_url}"')
         self.assertIn("Cookie", response.headers["Vary"])
 
     def test_existing_device_never_falls_back_when_key_unavailable(self):
