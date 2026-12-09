@@ -1,0 +1,26 @@
+[Unit]
+Description=Gaming NovaSoft V2
+After=network.target
+
+[Service]
+Type=exec
+User=gaming
+Group=gaming-delivery
+WorkingDirectory=/srv/gaming/current/backend
+EnvironmentFile=/etc/gaming/gaming.env
+Environment=PYTHONUNBUFFERED=1
+RuntimeDirectory=gaming
+RuntimeDirectoryMode=0750
+ExecStart=/srv/gaming/current/.venv/bin/gunicorn -c /srv/gaming/current/deploy/gunicorn.conf.py config.wsgi:application
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=40s
+UMask=0027
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/gaming/storage
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+{% extends "admin/change_list.html" %}
+
+{% block search %}
+  {% if cl.has_filters %}<a class="admin-filter-shortcut" href="#changelist-filter">Ir a los filtros</a>{% endif %}
+  {{ block.super }}
+{% endblock %}
+

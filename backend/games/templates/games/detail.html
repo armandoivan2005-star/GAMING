@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block navigation %}<a href="#distribucion">Dónde jugar</a>{% endblock %}
+{% block content %}
+  {% with game=entry.game %}
+    <section class="game-section detail-section catalog-theme-{{ entry.theme }} {% if entry.theme == 'blue' %}mishiro-section{% elif entry.theme == 'warm' %}julio-section{% endif %}" aria-labelledby="game-title">
+      {% if entry.theme == 'blue' %}
+        <div class="pixel-sky" aria-hidden="true"><span class="star star-1"></span><span class="star star-2"></span><span class="star star-3"></span></div>
+      {% elif entry.theme == 'warm' %}
+        <div class="ember-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      {% endif %}
+      <div class="section-shell">
+        <div class="section-copy">
+          {% if game.genre %}<p class="chapter">{{ game.genre }}</p>{% endif %}
+          <h1 id="game-title">{{ game.headline }}{% if game.subtitle %}<br><em>{{ game.subtitle }}</em>{% endif %}</h1>
+          {% if entry.in_development %}<p class="development-status">En desarrollo</p>{% endif %}
+          {% if game.description or game.short_description %}
+            <div class="lead">{{ game.description|default:game.short_description|linebreaks }}</div>
+          {% endif %}
+        </div>
+        {% if entry.has_cover %}
+          <figure class="art-card">
+            {% include "games/components/cover_image.html" with sizes="(max-width: 720px) calc(100vw - 2rem), (max-width: 1050px) 80vw, 38vw" %}
+          </figure>
+        {% endif %}
+        <section class="download-panel{% if entry.theme == 'warm' %} julio-download{% endif %}" id="distribucion" aria-labelledby="distribution-title">
+          <h2 id="distribution-title">Dónde jugar</h2>
+          {% include "games/components/distribution_actions.html" %}
+        </section>
+      </div>
+    </section>
+  {% endwith %}
+{% endblock %}

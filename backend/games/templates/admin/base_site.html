@@ -1,0 +1,54 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:"Gaming NovaSoft" }}{% endblock %}
+{% block bodyclass %}{{ block.super }} gaming-admin{% endblock %}
+{% block responsive %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'admin/css/gaming_novasoft.css' %}">
+{% endblock %}
+
+{% block branding %}
+  <a class="admin-brand" href="{% url 'admin:index' %}">
+    <img src="{% static 'portal/assets/Gaming-NovaSoft-logo.svg' %}" width="1986" height="541" alt="">
+    <span>Gaming NovaSoft <span class="admin-brand-separator" aria-hidden="true">—</span> Administración</span>
+  </a>
+  {% if not has_permission %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+
+{% block welcome-msg %}<span class="admin-session">{{ user.get_username }}</span>{% endblock %}
+{% block userlinks %}
+  {% if gaming_mfa_link %}<a class="admin-security-link" href="{% url 'admin:mfa_setup' %}">Seguridad</a>{% endif %}
+  {% if site_url %}<a href="{{ site_url }}">{% translate 'View site' %}</a>{% endif %}
+  {% url 'django-admindocs-docroot' as docsroot %}
+  {% if docsroot and user.is_active and user.is_staff %}<a href="{{ docsroot }}">{% translate 'Documentation' %}</a>{% endif %}
+  {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">{% translate 'Change password' %}</a>{% endif %}
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+    {% csrf_token %}
+    <button type="submit">{% translate 'Log out' %}</button>
+  </form>
+  {% include "admin/color_theme_toggle.html" %}
+{% endblock %}
+
+
+{% block nav-global %}
+  {% if has_permission and available_apps %}
+    <details class="gaming-mobile-nav">
+      <summary>Módulos administrativos</summary>
+      <nav aria-label="Módulos administrativos">
+        {% for app in available_apps %}
+          <div class="admin-mobile-group">
+            <h2>{{ app.name }}</h2>
+            <ul>
+              {% for model in app.models %}
+                <li>
+                  <a href="{{ model.admin_url|default:model.add_url }}"{% if model.admin_url and model.admin_url in request.path %} aria-current="page"{% endif %}>{{ model.name|capfirst }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </nav>
+    </details>
+  {% endif %}
+{% endblock %}

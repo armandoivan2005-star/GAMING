@@ -1,0 +1,648 @@
+/* NovaSoft palette and the variables consumed by Django's native widgets. */
+html, html[data-theme="dark"] {
+  color-scheme: dark;
+  --gaming-bg: #080d19;
+  --gaming-panel: #111a2a;
+  --gaming-raised: #18253a;
+  --gaming-field: #0d1524;
+  --gaming-stroke: #354760;
+  --gaming-control-border: #667a98;
+  --gaming-text: #f5f2e9;
+  --gaming-muted: #b8c6d9;
+  --gaming-amber: #f2c575;
+  --gaming-amber-hover: #ffda94;
+  --gaming-on-amber: #1c160d;
+  --gaming-cyan: #87daf8;
+  --gaming-focus: #8be0ff;
+  --gaming-green: #a9dfbc;
+  --gaming-green-bg: #173329;
+  --gaming-red: #ffaaa9;
+  --gaming-red-bg: #3b222d;
+  --gaming-warn: #f2cb86;
+  --gaming-warn-bg: #382e22;
+  --gaming-neutral: #d5dfea;
+  --gaming-neutral-bg: #29374c;
+  --gaming-selected: #24364d;
+  --gaming-primary-wash: #211e26;
+  --gaming-danger: #a23646;
+  --gaming-danger-hover: #852639;
+  --gaming-shadow: 0 14px 34px #02050c55;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --gaming-bg: #f1f4fa;
+  --gaming-panel: #fff;
+  --gaming-raised: #e9eff8;
+  --gaming-field: #fff;
+  --gaming-stroke: #c3cddd;
+  --gaming-control-border: #647791;
+  --gaming-text: #142238;
+  --gaming-muted: #435571;
+  --gaming-amber: #825500;
+  --gaming-amber-hover: #684400;
+  --gaming-on-amber: #fff;
+  --gaming-cyan: #006582;
+  --gaming-focus: #005a8a;
+  --gaming-green: #205938;
+  --gaming-green-bg: #e0f1e6;
+  --gaming-red: #88243d;
+  --gaming-red-bg: #f9e5eb;
+  --gaming-warn: #6e480c;
+  --gaming-warn-bg: #fbf0d8;
+  --gaming-neutral: #3b4d67;
+  --gaming-neutral-bg: #e6ebf3;
+  --gaming-selected: #dceaf8;
+  --gaming-primary-wash: #fbf3e3;
+  --gaming-danger: #a23646;
+  --gaming-danger-hover: #852639;
+  --gaming-shadow: 0 12px 30px #26395715;
+}
+
+body.gaming-admin {
+  --gaming-radius: 16px;
+  --gaming-control-radius: 12px;
+  --gaming-gap: 1rem;
+  --gaming-gutter: clamp(.875rem, 2.5vw, 2.5rem);
+  --gaming-tap: 44px;
+  --gaming-transition: 150ms ease;
+  --font-family-primary: Inter, "Segoe UI", system-ui, sans-serif;
+  --primary: var(--gaming-raised);
+  --secondary: var(--gaming-panel);
+  --accent: var(--gaming-amber);
+  --primary-fg: var(--gaming-text);
+  --body-bg: var(--gaming-bg);
+  --body-fg: var(--gaming-text);
+  --body-quiet-color: var(--gaming-muted);
+  --body-medium-color: var(--gaming-muted);
+  --body-loud-color: var(--gaming-text);
+  --header-bg: var(--gaming-panel);
+  --header-color: var(--gaming-text);
+  --header-branding-color: var(--gaming-text);
+  --header-link-color: var(--gaming-text);
+  --breadcrumbs-bg: var(--gaming-bg);
+  --breadcrumbs-fg: var(--gaming-muted);
+  --breadcrumbs-link-fg: var(--gaming-cyan);
+  --link-fg: var(--gaming-cyan);
+  --link-hover-color: var(--gaming-amber);
+  --link-selected-fg: var(--gaming-amber);
+  --hairline-color: var(--gaming-stroke);
+  --border-color: var(--gaming-control-border);
+  --error-fg: var(--gaming-red);
+  --message-success-bg: var(--gaming-green-bg);
+  --message-warning-bg: var(--gaming-warn-bg);
+  --message-error-bg: var(--gaming-red-bg);
+  --darkened-bg: var(--gaming-panel);
+  --selected-bg: var(--gaming-raised);
+  --selected-row: var(--gaming-selected);
+  --button-fg: var(--gaming-text);
+  --button-bg: var(--gaming-raised);
+  --button-hover-bg: var(--gaming-selected);
+  --default-button-bg: var(--gaming-amber);
+  --default-button-hover-bg: var(--gaming-amber-hover);
+  --close-button-bg: var(--gaming-raised);
+  --close-button-hover-bg: var(--gaming-selected);
+  --delete-button-bg: var(--gaming-danger);
+  --delete-button-hover-bg: var(--gaming-danger-hover);
+  --object-tools-fg: var(--gaming-text);
+  --object-tools-bg: var(--gaming-raised);
+  --object-tools-hover-bg: var(--gaming-selected);
+  accent-color: var(--gaming-amber);
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+
+.gaming-admin :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+.gaming-admin .select2-selection:focus-visible {
+  outline: 3px solid var(--gaming-focus);
+  outline-offset: 2px;
+}
+.gaming-admin .skip-to-content-link:focus { background: var(--gaming-amber); color: var(--gaming-on-amber); }
+.gaming-admin #content-start { flex: 1 1 0; min-width: 0; }
+.gaming-admin #content { box-sizing: border-box; max-width: 100%; padding: 1.5rem var(--gaming-gutter); }
+.gaming-admin #content h1 {
+  margin: 0 0 1rem;
+  color: var(--gaming-text);
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: 720;
+  letter-spacing: -.035em;
+  line-height: 1.18;
+}
+.gaming-admin #content :is(h2, h3) { color: var(--gaming-text); }
+.gaming-admin :is(.help, .readonly, .quiet, .mini) { overflow-wrap: anywhere; }
+
+/* Branding and navigation keep the native admin links and controls. */
+.gaming-admin:not(.login) #container { height: auto; min-height: 100%; }
+.gaming-admin #header {
+  flex: 0 0 auto;
+  flex-direction: row;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 72px;
+  height: auto;
+  flex-wrap: wrap;
+  gap: .45rem 1.5rem;
+  padding: .6rem var(--gaming-gutter);
+  background: linear-gradient(110deg, var(--gaming-panel), var(--gaming-bg));
+  border-bottom: 1px solid var(--gaming-stroke);
+}
+.gaming-admin #branding, .gaming-admin #user-tools { display: flex; align-items: center; min-width: 0; gap: .5rem; }
+.gaming-admin .admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+  color: var(--gaming-text);
+  min-height: var(--gaming-tap);
+  min-width: 0;
+  max-width: 100%;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.gaming-admin .admin-brand > span { min-width: 0; overflow-wrap: anywhere; }
+.gaming-admin .admin-brand img {
+  display: block;
+  box-sizing: border-box;
+  flex: none;
+  width: min(7rem, 25vw);
+  height: auto;
+  padding: .3rem;
+  border-radius: 8px;
+  background: #111a2a;
+}
+.gaming-admin .admin-brand-separator { color: var(--gaming-amber); }
+.gaming-admin #user-tools {
+  flex-wrap: wrap;
+  margin: 0 0 0 auto;
+  padding: 0;
+  font-size: .8125rem;
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: start;
+}
+.gaming-admin .admin-session { color: var(--gaming-muted); font-weight: 700; overflow-wrap: anywhere; }
+.gaming-admin #user-tools a,
+.gaming-admin #logout-form button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--gaming-tap);
+  padding: .35rem .65rem;
+  border: 1px solid transparent;
+  border-radius: var(--gaming-control-radius);
+  color: var(--gaming-text);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.gaming-admin #user-tools :is(a:hover, button:hover) { background: var(--gaming-raised); border-color: var(--gaming-stroke); }
+.gaming-admin #user-tools .admin-security-link { color: var(--gaming-cyan); }
+.gaming-admin .theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: var(--gaming-tap);
+  min-height: var(--gaming-tap);
+  padding: 0;
+  border: 1px solid var(--gaming-stroke);
+  border-radius: var(--gaming-control-radius);
+  color: var(--gaming-text);
+}
+.gaming-admin .theme-toggle:hover { background: var(--gaming-raised); }
+.gaming-admin .breadcrumbs {
+  padding: .75rem var(--gaming-gutter);
+  border-bottom: 1px solid var(--gaming-stroke);
+  overflow-wrap: anywhere;
+}
+.gaming-admin .gaming-mobile-nav { display: none; }
+.gaming-admin #toggle-nav-sidebar {
+  flex-basis: 44px;
+  width: 44px;
+  min-height: 44px;
+  color: var(--gaming-cyan);
+  background: var(--gaming-panel);
+  border-color: var(--gaming-stroke);
+}
+.gaming-admin #nav-sidebar { padding: .65rem; box-sizing: border-box; background: var(--gaming-panel); }
+.gaming-admin .main > #nav-sidebar + .content { max-width: calc(100% - 44px); }
+.gaming-admin .main.shifted > #nav-sidebar + .content { max-width: calc(100% - 319px); }
+.gaming-admin #nav-sidebar .module,
+.gaming-admin .gaming-mobile-nav .module { border-radius: var(--gaming-control-radius); margin: 0 0 .85rem; background: var(--gaming-panel); }
+.gaming-admin #nav-filter { margin: 0 0 .85rem; width: 100%; }
+.gaming-admin :is(#nav-sidebar, .gaming-mobile-nav) .module caption {
+  background: var(--gaming-panel);
+  border-bottom: 1px solid var(--gaming-stroke);
+}
+.gaming-admin :is(#nav-sidebar, .gaming-mobile-nav) .module caption :is(a, span) {
+  color: var(--gaming-muted);
+  font-weight: 700;
+}
+.gaming-admin :is(#nav-sidebar, .gaming-mobile-nav) :is(th, td) {
+  background: var(--gaming-panel);
+  border-color: var(--gaming-stroke);
+  padding: 0 .45rem;
+}
+.gaming-admin :is(#nav-sidebar, .gaming-mobile-nav) th a {
+  color: var(--gaming-text);
+  display: flex;
+  align-items: center;
+  min-height: var(--gaming-tap);
+  padding-inline: .35rem;
+  border-radius: var(--gaming-control-radius);
+  overflow-wrap: anywhere;
+}
+.gaming-admin :is(#nav-sidebar, .gaming-mobile-nav) a:hover { background: var(--gaming-raised); color: var(--gaming-cyan); }
+.gaming-admin :is(#nav-sidebar, .gaming-mobile-nav) tr.current-model :is(th, td) { background: var(--gaming-selected); }
+.gaming-admin :is(#nav-sidebar, .gaming-mobile-nav) .current-model th {
+  box-shadow: inset 3px 0 0 var(--gaming-amber);
+}
+.gaming-admin :is(#nav-sidebar, .gaming-mobile-nav) .current-model th a { color: var(--gaming-amber); }
+.gaming-admin :is(#nav-sidebar, .gaming-mobile-nav) td a { margin: .15rem; }
+
+/* Dashboard built from the permission-filtered admin model list. */
+.gaming-admin.dashboard #content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem);
+  gap: var(--gaming-gap);
+  align-items: start;
+  width: 100%;
+  background: radial-gradient(ellipse at top left, var(--gaming-primary-wash), transparent 52%);
+}
+.gaming-admin.dashboard #content > h1 { grid-column: 1 / -1; margin-bottom: .15rem; }
+.gaming-admin.dashboard #content .clear { display: none; }
+.gaming-admin.dashboard :is(#content-main, #content-related) {
+  float: none;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+.gaming-admin .admin-module-group { margin-bottom: 1.5rem; }
+.gaming-admin .admin-module-group h2 { margin: 0 0 .65rem; font-size: 1rem; font-weight: 720; }
+.gaming-admin .admin-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .75rem;
+}
+.gaming-admin .admin-card {
+  position: relative;
+  min-width: 0;
+  min-height: 8rem;
+  box-sizing: border-box;
+  padding: .85rem 1rem;
+  background: linear-gradient(145deg, var(--gaming-raised), var(--gaming-panel) 58%);
+  border: 1px solid var(--gaming-stroke);
+  border-radius: var(--gaming-radius);
+  box-shadow: var(--gaming-shadow);
+  transition: border-color var(--gaming-transition), background-color var(--gaming-transition);
+}
+.gaming-admin .admin-card:hover,
+.gaming-admin .admin-card:focus-within { border-color: var(--gaming-cyan); }
+.gaming-admin .admin-card-security { border-inline-start: 3px solid var(--gaming-amber); }
+.gaming-admin .admin-card h3 { margin: 0; font-size: 1.1rem; line-height: 1.25; }
+.gaming-admin .admin-card h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--gaming-tap);
+  color: var(--gaming-text);
+  overflow-wrap: anywhere;
+}
+.gaming-admin .admin-card h3 a:hover { color: var(--gaming-cyan); text-decoration: underline; }
+.gaming-admin .admin-card p { margin: .1rem 0 .4rem; color: var(--gaming-muted); font-size: .88rem; }
+.gaming-admin .admin-card-action { display: inline-flex; align-items: center; min-height: var(--gaming-tap); font-weight: 650; }
+.gaming-admin #content-related { background: none; }
+.gaming-admin #recent-actions-module {
+  padding: .9rem;
+  border: 1px solid var(--gaming-stroke);
+  border-radius: var(--gaming-radius);
+  background: var(--gaming-panel);
+  overflow-wrap: anywhere;
+}
+.gaming-admin #recent-actions-module h2 { padding: 0 0 .55rem; background: none; color: var(--gaming-text); border-bottom-color: var(--gaming-stroke); }
+.gaming-admin #recent-actions-module :is(h3, p, ul) { margin-inline: 0; }
+
+/* Forms, native widgets and actions. */
+.gaming-admin fieldset.module,
+.gaming-admin .inline-group,
+.gaming-admin :is(#toolbar, #changelist-filter, #changelist .paginator, .submit-row) {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--gaming-stroke);
+  border-radius: var(--gaming-radius);
+  background: var(--gaming-panel);
+}
+.gaming-admin :is(fieldset.module, .inline-group, .submit-row) { margin-bottom: 1rem; }
+.gaming-admin :is(.module, .inline-group) h2 {
+  background: var(--gaming-raised);
+  border-radius: var(--gaming-radius) var(--gaming-radius) 0 0;
+  padding: .7rem .95rem;
+  color: var(--gaming-text);
+  font-size: .96rem;
+  font-weight: 690;
+}
+.gaming-admin fieldset.module > details > summary { border-radius: var(--gaming-radius); }
+.gaming-admin .form-row { padding: .8rem .95rem; min-width: 0; }
+.gaming-admin .form-row:last-child { border-bottom: 0; }
+.gaming-admin :is(.form-row label, form p > label) { color: var(--gaming-text); line-height: 1.4; }
+.gaming-admin :is(input, textarea, select):not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"]) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: var(--gaming-tap);
+  padding: .55rem .7rem;
+  border: 1px solid var(--gaming-control-border);
+  border-radius: var(--gaming-control-radius);
+  background: var(--gaming-field);
+  color: var(--gaming-text);
+  font-family: inherit;
+}
+.gaming-admin :is(input, textarea)::placeholder { color: var(--gaming-muted); opacity: 1; }
+.gaming-admin input[type="file"] { height: auto; }
+.gaming-admin input[type="file"]::file-selector-button {
+  border: 0;
+  padding: .3rem .65rem;
+  border-radius: 8px;
+  background: var(--gaming-raised);
+  color: var(--gaming-text);
+  cursor: pointer;
+}
+.gaming-admin .related-widget-wrapper { flex-wrap: wrap; max-width: 100%; }
+.gaming-admin .related-widget-wrapper .select2-container { max-width: 100%; }
+.gaming-admin .select2-container--default .select2-selection--single {
+  height: var(--gaming-tap);
+  background: var(--gaming-field);
+  border-color: var(--gaming-control-border);
+  border-radius: var(--gaming-control-radius);
+}
+.gaming-admin .select2-container--default .select2-selection--single :is(.select2-selection__rendered, .select2-selection__arrow) {
+  color: var(--gaming-text);
+  line-height: calc(var(--gaming-tap) - 2px);
+  height: calc(var(--gaming-tap) - 2px);
+}
+.gaming-admin .select2-container--default .select2-selection--single .select2-selection__arrow b { border-top-color: var(--gaming-cyan); }
+.gaming-admin .submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem;
+}
+.gaming-admin .submit-row :is(input, a) { margin: 0; height: auto; }
+.gaming-admin :is(.button, [type="submit"], [type="button"], .object-tools a, .submit-row a, .cancel-link) {
+  box-sizing: border-box;
+  min-height: var(--gaming-tap);
+  border-radius: var(--gaming-control-radius);
+  font-size: .875rem;
+  line-height: 1.25;
+}
+.gaming-admin :is(a.button, .object-tools a, .submit-row a, .cancel-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gaming-admin input.default, .gaming-admin.login input[type="submit"], .gaming-admin .security-card input[type="submit"] {
+  background: var(--gaming-amber);
+  color: var(--gaming-on-amber);
+  font-weight: 720;
+}
+.gaming-admin input.default:hover, .gaming-admin.login input[type="submit"]:hover, .gaming-admin .security-card input[type="submit"]:hover {
+  background: var(--gaming-amber-hover);
+  color: var(--gaming-on-amber);
+}
+.gaming-admin .object-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem; overflow: visible; }
+.gaming-admin .object-tools li { float: none; height: auto; margin: 0; }
+.gaming-admin .object-tools li + li { margin-left: 0; }
+.gaming-admin .object-tools a { text-transform: none; letter-spacing: 0; padding-block: .6rem; }
+.gaming-admin.delete-confirmation :is(input[type="submit"], form a.cancel-link) { margin-bottom: .5rem; }
+
+/* Lists keep Django's columns, actions and bounded horizontal scrolling. */
+.gaming-admin #changelist { gap: .9rem; }
+.gaming-admin #changelist .changelist-form-container,
+.gaming-admin #changelist-form, .gaming-admin #changelist .results { min-width: 0; max-width: 100%; }
+.gaming-admin #changelist .results {
+  box-sizing: border-box;
+  overflow-x: auto;
+  border: 1px solid var(--gaming-stroke);
+  border-radius: var(--gaming-radius);
+  background: var(--gaming-panel);
+  overscroll-behavior-inline: contain;
+}
+.gaming-admin #result_list { min-width: max-content; }
+.gaming-admin #result_list :is(th, td) { font-size: .875rem; padding: .7rem .8rem; vertical-align: middle; }
+.gaming-admin #result_list thead th { padding: 0; background: var(--gaming-raised); }
+.gaming-admin #result_list thead th a { padding: .7rem .8rem; color: var(--gaming-text); }
+.gaming-admin #result_list tr:hover :is(td, th) { background: var(--gaming-selected); }
+.gaming-admin #result_list tr.selected :is(td, th) { background: var(--gaming-selected); }
+.gaming-admin #changelist #toolbar { padding: .7rem; }
+.gaming-admin #toolbar input[type="submit"], .gaming-admin #changelist .actions .button {
+  border-radius: var(--gaming-control-radius);
+  padding: .45rem .75rem;
+}
+.gaming-admin #changelist #toolbar form > div,
+.gaming-admin #changelist .actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; min-width: 0; }
+.gaming-admin #changelist #toolbar #searchbar { flex: 1 1 9rem; min-width: 0; }
+.gaming-admin #changelist .actions { border-radius: var(--gaming-control-radius); background: var(--gaming-panel); }
+.gaming-admin #changelist .actions label { max-width: 100%; }
+.gaming-admin #changelist-filter { padding: .6rem; margin-left: 0; }
+.gaming-admin #changelist-filter > h2 { background: var(--gaming-raised); border-radius: var(--gaming-control-radius); }
+.gaming-admin #changelist-filter summary { min-height: 32px; }
+.gaming-admin #changelist-filter li.selected { border-inline-start-color: var(--gaming-amber); }
+.gaming-admin #changelist-filter .selected a { color: var(--gaming-amber); }
+.gaming-admin #changelist .paginator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  padding: .65rem;
+  margin-top: .65rem;
+}
+.gaming-admin #changelist .paginator :is(a, .this-page) {
+  min-width: 2rem;
+  min-height: 2.25rem;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  padding: .35rem;
+  border-radius: 8px;
+}
+.gaming-admin .admin-filter-shortcut { display: none; }
+
+/* Informative states pair color with the model's display text. */
+.gaming-admin .admin-status {
+  display: inline-flex;
+  padding: .22rem .62rem;
+  border-radius: 999px;
+  background: var(--gaming-neutral-bg);
+  color: var(--gaming-neutral);
+  font-size: .8rem;
+  font-weight: 690;
+  line-height: 1.35;
+}
+.gaming-admin :is(.admin-status-published, .admin-status-available, .admin-status-validated) {
+  color: var(--gaming-green);
+  background: var(--gaming-green-bg);
+}
+.gaming-admin :is(.admin-status-draft, .admin-status-upcoming, .admin-status-pending) {
+  color: var(--gaming-warn);
+  background: var(--gaming-warn-bg);
+}
+.gaming-admin .admin-status-disabled { color: var(--gaming-red); background: var(--gaming-red-bg); }
+.gaming-admin .admin-status-detail { display: block; margin-top: .25rem; color: var(--gaming-muted); font-size: .8rem; }
+
+/* Notices retain the native Django text, errors and message icons. */
+.gaming-admin .messagelist { padding: .75rem var(--gaming-gutter) 0; }
+.gaming-admin :is(.messagelist li, .errornote, .admin-notice) {
+  border-radius: var(--gaming-control-radius);
+  border: 1px solid var(--gaming-stroke);
+  border-inline-start-width: 4px;
+  margin-bottom: .65rem;
+}
+.gaming-admin .messagelist .success { color: var(--gaming-green); border-inline-start-color: var(--gaming-green); }
+.gaming-admin .messagelist .warning { color: var(--gaming-warn); border-inline-start-color: var(--gaming-warn); }
+.gaming-admin :is(.messagelist .error, .errornote, .admin-notice-error) {
+  background-color: var(--gaming-red-bg);
+  border-inline-start-color: var(--gaming-red);
+  color: var(--gaming-red);
+}
+.gaming-admin .admin-notice { padding: .65rem .85rem; }
+.gaming-admin .errorlist { color: var(--gaming-red); }
+.gaming-admin .errors :is(input, select, textarea), .gaming-admin [aria-invalid="true"] { border-color: var(--gaming-red); }
+
+/* Password and MFA screens share panel geometry but keep native form controls. */
+.gaming-admin.login, .gaming-admin.gaming-security {
+  background: radial-gradient(ellipse at 48% 0%, var(--gaming-raised), var(--gaming-bg) 65%);
+}
+body.gaming-admin.login #container {
+  box-sizing: border-box;
+  width: min(100% - 1.5rem, 30rem);
+  min-width: 0;
+  margin: clamp(1rem, 8vh, 5rem) auto;
+  border: 1px solid var(--gaming-stroke);
+  border-radius: var(--gaming-radius);
+  background: var(--gaming-panel);
+  box-shadow: var(--gaming-shadow);
+  overflow: visible;
+}
+.gaming-admin.login #header { border-radius: var(--gaming-radius) var(--gaming-radius) 0 0; justify-content: center; }
+.gaming-admin.login #content { padding: clamp(1rem, 5vw, 2rem); }
+.gaming-admin.login #content h1 { margin-bottom: 1.25rem; }
+.gaming-admin.login .form-row { padding: 0 0 .8rem; }
+.gaming-admin.login .form-row label { color: var(--gaming-text); margin-bottom: .3rem; }
+.gaming-admin.login .submit-row { margin: .65rem 0 0; padding: .1rem 0 0; border: 0; }
+.gaming-admin.login .submit-row input { width: 100%; }
+.gaming-admin.gaming-security #content { max-width: 37rem; margin-inline: auto; }
+.gaming-admin .security-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 1.8rem);
+  background: var(--gaming-panel);
+  border: 1px solid var(--gaming-stroke);
+  border-radius: var(--gaming-radius);
+  box-shadow: var(--gaming-shadow);
+}
+.gaming-admin .security-card p { color: var(--gaming-muted); }
+.gaming-admin .security-card :is(.admin-notice-error, .errorlist) { color: var(--gaming-red); }
+.gaming-admin .security-card form label { display: block; margin-bottom: .35rem; font-weight: 680; }
+.gaming-admin .security-card :is(#id_code, #id_password) { width: 100%; }
+.gaming-admin .security-card #id_code { font-family: var(--font-family-monospace); }
+.gaming-admin .security-card .submit-row { padding: 0; border: 0; }
+.gaming-admin .security-card a:not(.button) { text-decoration: underline; text-underline-offset: .14em; }
+.gaming-admin .security-qr {
+  box-sizing: border-box;
+  width: min(100%, 16rem);
+  margin: 1rem auto;
+  padding: .65rem;
+  background: #fff;
+  border-radius: var(--gaming-control-radius);
+}
+.gaming-admin .security-qr img { width: 100%; height: auto; image-rendering: pixelated; }
+.gaming-admin ul.recovery-codes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .35rem;
+  padding: 0;
+  list-style: none;
+}
+.gaming-admin .recovery-codes li {
+  list-style: none;
+  padding: .35rem .55rem;
+  border: 1px solid var(--gaming-stroke);
+  border-radius: 8px;
+  background: var(--gaming-field);
+  overflow-wrap: anywhere;
+}
+.gaming-admin .recovery-codes code {
+  font: .93rem var(--font-family-monospace);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: var(--gaming-text);
+}
+
+@media (max-width: 1180px) {
+  .gaming-admin.dashboard #content { grid-template-columns: minmax(0, 1fr); }
+  .gaming-admin #changelist { flex-direction: column; align-items: stretch; }
+  .gaming-admin #changelist-filter { width: auto; margin-top: 0; }
+  .gaming-admin .admin-filter-shortcut { display: inline-flex; align-items: center; min-height: var(--gaming-tap); margin-bottom: .4rem; }
+}
+@media (max-width: 767px) {
+  .gaming-admin #header { align-items: flex-start; }
+  .gaming-admin #branding { flex-wrap: wrap; max-width: 100%; }
+  .gaming-admin #user-tools { width: 100%; gap: .15rem; }
+  .gaming-admin #user-tools :is(a, #logout-form button) { padding-inline: .4rem; }
+  .gaming-admin .form-row :is(.flex-container, .fieldBox, .datetime, .file-upload) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .gaming-admin .datetime span { white-space: normal; }
+  .gaming-admin :is(input, textarea, select):not([type="checkbox"], [type="radio"]) { min-width: 0; }
+  .gaming-admin .admin-session { padding-inline: .25rem; }
+  .gaming-admin .gaming-mobile-nav { display: block; width: 100%; }
+  .gaming-admin .gaming-mobile-nav summary {
+    box-sizing: border-box;
+    min-height: var(--gaming-tap);
+    padding: .55rem .75rem;
+    border: 1px solid var(--gaming-stroke);
+    border-radius: var(--gaming-control-radius);
+    color: var(--gaming-text);
+    background: var(--gaming-panel);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .gaming-admin .gaming-mobile-nav nav { padding-top: .5rem; }
+  .gaming-admin .admin-mobile-group { margin: 0 0 .55rem; padding: .45rem .6rem; background: var(--gaming-panel); }
+  .gaming-admin .admin-mobile-group h2 { margin: 0; padding: .25rem; color: var(--gaming-muted); font-size: .88rem; }
+  .gaming-admin .admin-mobile-group ul { margin: 0; padding: 0; list-style: none; }
+  .gaming-admin .admin-mobile-group li { margin: 0; padding: 0; list-style: none; }
+  .gaming-admin .admin-mobile-group a {
+    display: flex;
+    align-items: center;
+    min-height: var(--gaming-tap);
+    padding: 0 .65rem;
+    border-radius: var(--gaming-control-radius);
+    overflow-wrap: anywhere;
+  }
+  .gaming-admin .admin-mobile-group a[aria-current="page"] {
+    color: var(--gaming-amber);
+    background: var(--gaming-selected);
+    border-inline-start: 3px solid var(--gaming-amber);
+  }
+  .gaming-admin .main > #nav-sidebar + .content,
+  .gaming-admin .main.shifted > #nav-sidebar + .content { max-width: 100%; }
+  .gaming-admin .object-tools { justify-content: flex-start; }
+  .gaming-admin .object-tools a { max-width: 100%; white-space: normal; }
+  .gaming-admin #changelist .actions :is(label, select) { min-width: 0; }
+  .gaming-admin #changelist .paginator :is(a, .this-page) { min-width: 44px; min-height: 44px; }
+  .gaming-admin .submit-row :is(input, a) { max-width: 100%; white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gaming-admin *, .gaming-admin *::before, .gaming-admin *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  .gaming-admin :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline-color: Highlight; }
+  .gaming-admin :is(#nav-sidebar, .gaming-mobile-nav) .current-model th { border-inline-start: 3px solid Highlight; }
+}

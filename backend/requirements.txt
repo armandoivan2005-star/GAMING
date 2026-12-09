@@ -1,0 +1,7 @@
+Django==5.2.20
+psycopg[binary]==3.3.9
+python-dotenv==1.2.4
+Pillow==13.0.0
+PyOTP==2.12.4
+cryptography==51.0.1
+qrcode==8.2

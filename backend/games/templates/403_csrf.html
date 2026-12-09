@@ -1,0 +1,5 @@
+{% if request.resolver_match.namespace == "admin" %}
+  {% include "admin/gaming_error.html" with error_title="403 · Solicitud no aceptada" explanation="Vuelve a cargar el formulario e inténtalo otra vez." %}
+{% else %}
+  {% include "games/error.html" with error_title="403 · Solicitud no aceptada" explanation="Vuelve a cargar el formulario e inténtalo otra vez." %}
+{% endif %}

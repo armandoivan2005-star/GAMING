@@ -1,0 +1,11 @@
+bind = "unix:/run/gaming/gunicorn.sock"
+umask = 0o007
+worker_class = "gthread"
+workers = 1
+threads = 2
+timeout = 180
+graceful_timeout = 30
+keepalive = 5
+max_requests = 1000
+max_requests_jitter = 100
+errorlog = "-"

@@ -1,0 +1,65 @@
+{% extends "admin/base_site.html" %}
+{% block bodyclass %}{{ block.super }} gaming-security{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<div id="content-main">
+<section class="security-card" aria-labelledby="security-title">
+  <h1 id="security-title">{{ title }}</h1>
+  {% if codes %}
+    <p>Guárdalos en un gestor de contraseñas o en otra ubicación privada. Cada código sirve una sola vez.</p>
+    <ul class="recovery-codes">{% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul>
+    <p><a href="{% url 'admin:index' %}">Continuar al panel</a></p>
+  {% elif challenge %}
+    {% if recovery %}
+      <p>Introduce un código de recuperación de un solo uso.</p>
+    {% else %}
+      <p>Introduce el código de seis dígitos de tu aplicación autenticadora.</p>
+    {% endif %}
+    {% if notice %}<p class="admin-notice admin-notice-error" role="alert">{{ notice }}</p>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <input type="hidden" name="next" value="{{ target }}">
+      <div class="submit-row"><input type="submit" value="Verificar"></div>
+    </form>
+    {% if not assisted %}
+      {% if recovery %}
+        <a href="?next={{ target|urlencode }}">Usar mi autenticador</a>
+      {% else %}
+        <a href="?modo=recuperacion&amp;next={{ target|urlencode }}">Usar un código de recuperación</a>
+      {% endif %}
+    {% endif %}
+  {% else %}
+    {% if setup_notice %}<p class="admin-notice admin-notice-error" role="alert">{{ setup_notice }}</p>{% endif %}
+    {% if confirmation %}
+      <p>Escanea este QR con tu aplicación autenticadora. Introduce el código para activar el dispositivo.</p>
+      <div class="security-qr">
+        <img width="240" height="240" alt="Código QR para la aplicación autenticadora" src="data:image/png;base64,{{ image }}">
+      </div>
+    {% elif renew %}
+      <p class="admin-notice">Si continúas, los códigos anteriores dejarán de funcionar.</p>
+    {% endif %}
+    {% if form %}
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if confirmation %}<input type="hidden" name="action" value="confirm">{% endif %}
+        <div class="submit-row">
+          <input type="submit" value="{% if confirmation %}Activar dispositivo{% elif renew %}Renovar códigos{% else %}Continuar{% endif %}">
+        </div>
+      </form>
+    {% endif %}
+    {% if can_regenerate %}<p><a href="{% url 'admin:mfa_regenerate' %}">Renovar códigos de recuperación</a></p>{% endif %}
+    <p><a href="{% url 'admin:index' %}">Volver al panel</a></p>
+  {% endif %}
+  {% if logout_allowed %}
+    <form method="post" action="{% url 'admin:logout' %}">
+      {% csrf_token %}
+      <p><button type="submit" class="button">Cerrar sesión</button></p>
+    </form>
+  {% endif %}
+</section>
+</div>
+{% endblock %}

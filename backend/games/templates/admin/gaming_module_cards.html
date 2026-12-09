@@ -1,0 +1,29 @@
+{% load i18n %}
+<section class="admin-module-group" aria-labelledby="admin-group-{{ app.app_label }}">
+  <h2 id="admin-group-{{ app.app_label }}"{% if app.app_label == "games" %} class="visually-hidden"{% endif %}>{{ app.name }}</h2>
+  <div class="admin-card-grid">
+    {% for model in app.models %}
+      <article class="admin-card">
+        <h3><a href="{{ model.admin_url|default:model.add_url }}">{{ model.name|capfirst }}</a></h3>
+        {% if app.app_label == "games" %}
+          {% if model.object_name == "Game" %}<p>Fichas y publicación del catálogo.</p>
+          {% elif model.object_name == "GameVersion" %}<p>Revisiones e instaladores para Windows.</p>
+          {% elif model.object_name == "Platform" %}<p>Plataformas disponibles para el catálogo.</p>
+          {% elif model.object_name == "DistributionChannel" %}<p>Destinos y disponibilidad por plataforma.</p>
+          {% elif model.object_name == "GameDemo" %}<p>Revisiones y publicación de demos Web.</p>{% endif %}
+        {% endif %}
+        {% if model.admin_url and model.add_url %}
+          <a class="admin-card-action" href="{{ model.add_url }}" aria-label="{% translate 'Add' %} {{ model.name|lower }}">{% translate 'Add' %}</a>
+        {% endif %}
+      </article>
+      {% if app.app_label == "games" and model.object_name == "Game" and model.admin_url and model.perms.change %}
+        {% if perms.games.upload_gamecover or perms.games.publish_gamecover %}
+          <article class="admin-card">
+            <h3><a href="{{ model.admin_url }}">Portadas</a></h3>
+            <p>Abre un videojuego y selecciona Presentación para gestionar su portada.</p>
+          </article>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Instalables de Mishiro y los Pecesitos Matemáticos y Don Julio: El Último Machetazo."
+    />
+    <meta name="theme-color" content="#080b18" />
+    <title>Zone-Game</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header site-header-legacy" id="inicio">
+      <a class="brand" href="#inicio" aria-label="Inicio de Zone-Game, NovaSoft Gaming">
+        <img class="brand-logo" src="assets/Gaming-NovaSoft-logo.svg" width="1986" height="541" alt="NovaSoft Gaming" />
+        <span class="brand-label">ZONE-GAME</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#mishiro" data-section-link="mishiro">Mishiro</a>
+        <a href="#don-julio" data-section-link="don-julio">Don Julio</a>
+      </nav>
+      <div class="header-actions">
+        <div class="header-status"><span aria-hidden="true"></span>Descargas de Mishiro</div>
+        <!-- Muestra el acceso solo tras verificar el administrador en el mismo dominio. -->
+        <a class="header-admin-link" href="/admin/login/" hidden>Iniciar sesión</a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="opening" aria-labelledby="opening-title">
+        <div class="opening-copy reveal">
+          <p class="eyebrow">DOS VIDEOJUEGOS · UN SOLO PORTAL</p>
+          <h1 id="opening-title">Elige tu<br /><em>aventura.</em></h1>
+          <p>
+            Magia, matemáticas y plataformas. Leyendas, demonios y un machete.
+            Aquí encontrarás las versiones instalables de ambos proyectos.
+          </p>
+        </div>
+
+        <div class="game-selector reveal" aria-label="Selecciona un videojuego">
+          <a class="selector-card selector-mishiro" href="#mishiro">
+            <img src="assets/mishiro-hero.png" width="1199" height="1312" fetchpriority="high" alt="Mishiro, un gato aventurero, en un mundo pixel art" />
+            <span class="selector-shade"></span>
+            <span class="selector-meta">
+              <small>AVENTURA EDUCATIVA 2D</small>
+              <strong>MISHIRO</strong>
+              <span>Explorar juego</span>
+            </span>
+          </a>
+
+          <a class="selector-card selector-julio" href="#don-julio">
+            <img src="assets/don-julio-poster.jpg" width="1122" height="1402" fetchpriority="high" alt="Don Julio empuña un machete frente a criaturas sobrenaturales" />
+            <span class="selector-shade"></span>
+            <span class="selector-meta">
+              <small>ACCIÓN · AVENTURA · TERROR</small>
+              <strong>DON JULIO</strong>
+              <span>Explorar juego</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="scroll-note" aria-hidden="true">
+          <span></span>
+          EXPLORA LOS DOS MUNDOS
+        </div>
+      </section>
+
+      <section class="game-section mishiro-section" id="mishiro" data-theme="mishiro" aria-labelledby="mishiro-title">
+        <div class="pixel-sky" aria-hidden="true">
+          <span class="star star-1"></span><span class="star star-2"></span><span class="star star-3"></span>
+        </div>
+
+        <div class="section-shell">
+          <div class="section-copy reveal">
+            <p class="chapter"><span>01</span> AVENTURA EDUCATIVA</p>
+            <h2 id="mishiro-title">Mishiro y los<br /><em>Pecesitos Matemáticos</em></h2>
+            <p class="lead">
+              Un gato aventurero recorre escenarios y mazmorras para recuperar diez peces dorados.
+              Cada reto suma experiencia y convierte las matemáticas en poderes para continuar el viaje.
+            </p>
+
+            <div class="feature-row" aria-label="Características de Mishiro">
+              <span><b>2D</b> Pixel art</span>
+              <span><b>10</b> Peces dorados</span>
+            </div>
+
+            <blockquote>
+              <span aria-hidden="true">+</span>
+              <p>Jugar. Aprender. Avanzar.</p>
+              <span aria-hidden="true">÷</span>
+            </blockquote>
+          </div>
+
+          <figure class="art-card art-card-mishiro reveal">
+            <img src="assets/mishiro-hero.png" width="1199" height="1312" loading="lazy" alt="Arte promocional de Mishiro y los Pecesitos Matemáticos" />
+            <figcaption>
+              <span>ARTE PROMOCIONAL</span>
+              <span>AVENTURA · PLATAFORMAS · APRENDIZAJE</span>
+            </figcaption>
+          </figure>
+
+          <div class="download-panel reveal" id="descargas">
+            <div>
+              <h3>Descarga Mishiro</h3>
+              <p>Elige la versión para tu dispositivo.</p>
+            </div>
+            <div class="download-actions mishiro-download-actions">
+              <a class="download-button" href="MISHIRO.exe" download="MISHIRO.exe">
+                <span class="platform-icon windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span><small>WINDOWS</small><strong>Descargar para Windows</strong></span>
+                <b>126 MB</b>
+              </a>
+              <div>
+                <a class="download-button" href="MISHIRO.apk" download="MISHIRO.apk" aria-describedby="apk-install-note">
+                  <span class="platform-icon android-icon" aria-hidden="true">●</span>
+                  <span><small>ANDROID</small><strong>Descargar APK para Android</strong></span>
+                  <b>174 MB</b>
+                </a>
+              </div>
+              <!-- Al aprobarse, convierte esta tarjeta en un enlace y quita download-pending.
+                   URL oficial: https://play.google.com/store/apps/details?id=com.pixelgames.mi_juego -->
+              <div class="download-button download-button-store download-pending">
+                <span class="platform-icon android-icon" aria-hidden="true">●</span>
+                <span><small>PENDIENTE DE APROBACIÓN</small><strong>Próximamente en Google Play</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="world-break" aria-hidden="true">
+        <span class="blue-line"></span>
+        <div><i>✦</i><i>✦</i><i>✦</i></div>
+        <span class="red-line"></span>
+      </div>
+
+      <section class="game-section julio-section" id="don-julio" data-theme="julio" aria-labelledby="julio-title">
+        <div class="ember-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="julio-panorama" aria-hidden="true"></div>
+
+        <div class="section-shell">
+          <div class="section-copy julio-copy reveal">
+            <p class="chapter"><span>02</span> TERROR FOLCLÓRICO MEXICANO</p>
+            <h2 id="julio-title">Don Julio<br /><em>El Último Machetazo</em></h2>
+            <p class="lead">
+              Un abuelo malhumorado se interna en el cerro para enfrentar criaturas sobrenaturales,
+              leyendas mexicanas y al mismísimo Diablo. El machete es su arma, su símbolo y su última palabra.
+            </p>
+
+            <div class="feature-row" aria-label="Características de Don Julio">
+              <span><b>3D</b> Low-poly</span>
+              <span><b>PC</b> Windows</span>
+              <span><b>MX</b> Folclore</span>
+            </div>
+
+            <blockquote>
+              <span aria-hidden="true">✦</span>
+              <p>Un abuelo, un machete y todo un cerro de leyendas mexicanas.</p>
+              <span aria-hidden="true">✦</span>
+            </blockquote>
+          </div>
+
+          <figure class="art-card art-card-julio reveal">
+            <img src="assets/don-julio-poster.jpg" width="1122" height="1402" loading="lazy" alt="Arte promocional de Don Julio: El Último Machetazo" />
+            <figcaption>
+              <span>ARTE PROMOCIONAL</span>
+              <span>ACCIÓN · EXPLORACIÓN · TERROR</span>
+            </figcaption>
+          </figure>
+
+          <div class="download-panel julio-download reveal">
+            <div>
+              <h3>Descarga Don Julio</h3>
+              <p>Exclusivo para Windows. Próximamente.</p>
+            </div>
+            <div class="download-actions download-actions-single">
+              <div class="download-button download-pending">
+                <span class="platform-icon windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span><small>WINDOWS</small><strong>Archivo EXE</strong></span>
+                <b>PRÓXIMAMENTE</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing" id="proyectos" aria-labelledby="closing-title">
+        <div class="closing-image reveal">
+          <img src="assets/expo-videojuegos.png" width="1536" height="1024" loading="lazy" alt="Exhibición conceptual conjunta de Don Julio y Mishiro" />
+        </div>
+        <div class="closing-copy reveal">
+          <p class="eyebrow">PROYECTOS INDEPENDIENTES · IDENTIDADES ÚNICAS</p>
+          <h2 id="closing-title">Dos mundos.<br />Una misma <em>pasión.</em></h2>
+          <p>
+            Mishiro y Don Julio son experiencias independientes que comparten este portal de distribución.
+            Mishiro está disponible para Windows y Android. Don Julio llegará a Windows.
+          </p>
+          <div class="status-card">
+            <span class="status-orbit" aria-hidden="true"><i></i></span>
+            <div><small>ESTADO DEL PORTAL</small><strong>Mishiro disponible para descargar</strong></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#inicio" aria-label="NovaSoft Gaming, ir al inicio">
+        <img class="brand-logo" src="assets/Gaming-NovaSoft-logo.svg" width="1986" height="541" alt="NovaSoft Gaming" />
+      </a>
+      <p>Zone-Game</p>
+    </footer>
+
+  </body>
+</html>

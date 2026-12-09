@@ -1,0 +1,57 @@
+{% load static %}
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if seo.description %}<meta name="description" content="{{ seo.description }}">{% endif %}
+    {% if seo.canonical %}
+      <link rel="canonical" href="{{ seo.canonical }}">
+      <meta property="og:site_name" content="NovaSoft Gaming">
+      <meta property="og:locale" content="es_MX">
+      <meta property="og:type" content="website">
+      <meta property="og:url" content="{{ seo.canonical }}">
+      <meta property="og:title" content="{{ seo.title }}">
+      <meta property="og:description" content="{{ seo.description }}">
+      {% if seo.image %}
+        <meta property="og:image" content="{{ seo.image }}">
+        <meta property="og:image:alt" content="{{ seo.image_alt }}">
+        <meta name="twitter:card" content="summary_large_image">
+      {% else %}
+        <meta name="twitter:card" content="summary">
+      {% endif %}
+    {% else %}
+      <meta name="robots" content="noindex, nofollow">
+    {% endif %}
+    <meta name="theme-color" content="#080b18">
+    <title>{% block title %}{{ seo.title|default:"Zone-Game · NovaSoft Gaming" }}{% endblock %}</title>
+    <link rel="icon" href="{% static 'portal/favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'portal/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'games/catalog.css' %}">
+    <script defer src="{% static 'portal/script.js' %}"></script>
+  </head>
+  <body class="catalog-site" id="inicio">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header{% block header_class %}{% endblock %}">
+      <a class="brand" href="{% url 'games:catalog' %}" aria-label="Inicio de NovaSoft Gaming">
+        <img class="brand-logo" src="{% static 'portal/assets/Gaming-NovaSoft-logo.svg' %}" width="1986" height="541" alt="NovaSoft Gaming">
+        <span class="brand-label">ZONE-GAME</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="{% url 'games:catalog' %}#catalogo">Catálogo</a>
+        {% block navigation %}{% endblock %}
+      </nav>
+      {% block header_actions %}{% endblock %}
+    </header>
+    <main id="contenido" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      <a class="brand footer-brand" href="{% url 'games:catalog' %}" aria-label="Inicio de NovaSoft Gaming">
+        <img class="brand-logo" src="{% static 'portal/assets/Gaming-NovaSoft-logo.svg' %}" width="1986" height="541" alt="NovaSoft Gaming">
+      </a>
+      <p>Zone-Game</p>
+      <div><a href="#inicio">Volver arriba</a></div>
+    </footer>
+  </body>
+</html>

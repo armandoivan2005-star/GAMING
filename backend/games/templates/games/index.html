@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block header_class %} site-header-with-admin{% endblock %}
+{% block header_actions %}
+  {% if can_access_admin %}
+    <a class="header-admin-link" href="{% url 'admin:index' %}">Panel de administración</a>
+  {% else %}
+    <a class="header-admin-link" href="{% url 'admin:login' %}">Iniciar sesión</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+  <section class="opening catalog-opening" aria-labelledby="opening-title">
+    <div class="opening-copy">
+      <h1 id="opening-title">Elige tu<br><em>aventura.</em></h1>
+      <p>Explora los videojuegos independientes de NovaSoft Gaming y encuentra dónde jugar.</p>
+    </div>
+    <div class="game-selector catalog-grid" id="catalogo">
+      {% for entry in entries %}
+        {% include "games/components/game_card.html" %}
+      {% empty %}
+        <p class="catalog-empty">Aún no hay videojuegos publicados.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

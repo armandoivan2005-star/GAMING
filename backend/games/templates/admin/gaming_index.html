@@ -1,0 +1,28 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+
+{% block nav-sidebar %}{% include "admin/nav_sidebar.html" %}{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  {% for app in app_list %}
+    {% if app.app_label == "games" %}{% include "admin/gaming_module_cards.html" %}{% endif %}
+  {% endfor %}
+  {% if gaming_mfa_link %}
+    <section class="admin-module-group" aria-labelledby="admin-group-security">
+      <h2 id="admin-group-security">Cuenta</h2>
+      <div class="admin-card-grid">
+        <article class="admin-card admin-card-security">
+          <h3><a href="{% url 'admin:mfa_setup' %}">Seguridad administrativa</a></h3>
+          <p>Gestiona el dispositivo de autenticación y los códigos de recuperación.</p>
+        </article>
+      </div>
+    </section>
+  {% endif %}
+  {% for app in app_list %}
+    {% if app.app_label != "games" %}{% include "admin/gaming_module_cards.html" %}{% endif %}
+  {% endfor %}
+  {% if not app_list and not gaming_mfa_link %}<p>{% translate 'You don’t have permission to view or edit anything.' %}</p>{% endif %}
+</div>
+{% endblock %}
+

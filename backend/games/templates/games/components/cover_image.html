@@ -1,0 +1,11 @@
+{% url 'games:cover' entry.game.slug as cover_url %}
+{% if entry.bundled_size %}
+  <picture>
+    <source type="image/webp" srcset="{{ cover_url }}?w=480 480w, {{ cover_url }}?w=960 960w" sizes="{{ sizes }}">
+{% endif %}
+<img src="{{ cover_url }}" alt="{{ entry.game.cover_alt|default:entry.game.name }}" decoding="async"
+     {% if entry.bundled_size %}width="{{ entry.bundled_size.0 }}" height="{{ entry.bundled_size.1 }}"{% endif %}
+     {% if forloop.counter > 2 %}loading="lazy"{% elif forloop.first %}fetchpriority="high"{% endif %}>
+{% if entry.bundled_size %}
+  </picture>
+{% endif %}

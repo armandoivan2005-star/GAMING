@@ -1,0 +1,13 @@
+{% extends "admin/base_site.html" %}
+
+{% block bodyclass %}{{ block.super }} gaming-security{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<section class="security-card" aria-labelledby="admin-error-title">
+  <h1 id="admin-error-title">{{ error_title }}</h1>
+  <p class="admin-notice admin-notice-error">{{ explanation }}</p>
+  <p><a class="button" href="{% url 'admin:index' %}">Volver al panel</a></p>
+</section>
+{% endblock %}

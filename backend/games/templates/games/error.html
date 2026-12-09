@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ error_title }} · NovaSoft Gaming{% endblock %}
+{% block content %}
+  <section class="error-page" aria-labelledby="error-title">
+    <h1 id="error-title">{% block heading %}{{ error_title }}{% endblock %}</h1>
+    <p>{% block explanation %}{{ explanation }}{% endblock %}</p>
+    <a href="{% url 'games:catalog' %}">Volver al catálogo</a>
+  </section>
+{% endblock %}

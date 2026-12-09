@@ -1,0 +1,5 @@
+{% if request.resolver_match.namespace == "admin" %}
+  {% include "admin/gaming_error.html" with error_title="403 · Acceso denegado" explanation="Tu cuenta carece de permiso para realizar esta acción." %}
+{% else %}
+  {% include "games/error.html" with error_title="403 · Acceso denegado" explanation="Tu cuenta carece de permiso para realizar esta acción." %}
+{% endif %}

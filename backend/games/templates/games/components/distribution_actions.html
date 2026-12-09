@@ -1,0 +1,21 @@
+<ul class="download-actions catalog-actions" aria-label="Opciones de distribución">
+  {% for action in entry.actions %}
+    <li>
+      {% if action.url %}
+        <a class="download-button catalog-action" href="{{ action.url }}"{% if action.external %} rel="external"{% endif %}>
+          <small>{{ action.platform.name }}</small>
+          <strong>{{ action.label }}</strong>
+          <span class="action-status">Disponible</span>
+        </a>
+      {% else %}
+        <div class="download-button download-pending catalog-action">
+          <small>{{ action.platform.name }}</small>
+          <strong>{{ action.label }}</strong>
+          <span class="action-status">Próximamente</span>
+        </div>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li class="catalog-empty">Distribución por anunciar.</li>
+  {% endfor %}
+</ul>
